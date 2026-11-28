@@ -7,7 +7,13 @@ export interface Content {
   [key: string]: any;
 }
 
-// getPosts
+export interface PostPreview {
+  url: string;
+  type?: "video" | "gif" | "image";
+  headers?: Record<string, string>;
+}
+
+// getPosts and getSearchPosts
 export interface Post {
   title: string;
   link: string;
@@ -17,6 +23,10 @@ export interface Post {
   borderRadius?: number;
   tag?: string;
   cornerTag?: string;
+  preview?: string | PostPreview;
+  previewVideo?: string;
+  previewGif?: string;
+  previewHeaders?: Record<string, string>;
 }
 
 export type TextTracks = {
@@ -70,6 +80,7 @@ export interface Info {
   imdbId: string;
   tmdbId?: string;
   type: string;
+  quickDownload?: boolean;
   tags?: string[];
   cast?: string[];
   rating?: string;
@@ -82,6 +93,7 @@ export interface EpisodeLink {
   link: string;
   description?: string;
   image?: string;
+  quickDownload?: boolean;
   skip?: SkipInterval[];
 }
 
@@ -89,12 +101,14 @@ export interface Link {
   title: string;
   quality?: string;
   episodesLink?: string;
+  quickDownload?: boolean;
   directLinks?: {
     title: string;
     link: string;
     type?: "movie" | "series";
     description?: string;
     image?: string;
+    quickDownload?: boolean;
     skip?: SkipInterval[];
   }[];
 }
@@ -253,7 +267,15 @@ interface SettingsNumberField extends SettingsFieldBase {
   max?: number;
 }
 
+export interface SettingsButtonField extends SettingsFieldBase {
+  type: "button";
+  /** Optional button text; defaults to label. */
+  buttonLabel?: string;
+  defaultValue?: never;
+}
+
 export type SettingsField =
+  | SettingsButtonField
   | SettingsTextField
   | SettingsToggleField
   | SettingsSelectField
@@ -269,4 +291,6 @@ export type ProviderContext = {
     options?: OpenWebViewOptions,
   ) => Promise<OpenWebViewResult>;
   kvStore: ProviderKvStore;
+  /** Existing cookies for this source author and URL; does not open a browser. */
+  getCookies?: (url: string) => Promise<Record<string, string>>;
 };
