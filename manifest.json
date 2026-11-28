@@ -6,7 +6,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/vega.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Best for Hindi dubbed & Bollywood movies plus Netflix, Prime & Apple TV+ web series",
+    "highlights": [
+      "Hindi & English",
+      "Web Series",
+      "OTT Hits"
+    ]
   },
   {
     "display_name": "MultiStream",
@@ -15,7 +21,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/autoEmbed.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Fast multi-server streaming hub for popular English movies and trending TV series",
+    "highlights": [
+      "English",
+      "Multi-Server",
+      "HD / 4K"
+    ]
   },
   {
     "display_name": "MoviesDrive",
@@ -24,7 +36,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/drive.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "High-speed direct links for 4K UHD movies, dual-audio releases and anime",
+    "highlights": [
+      "4K UHD",
+      "Dual Audio",
+      "Fast Links"
+    ]
   },
   {
     "display_name": "MultiMovies",
@@ -41,7 +59,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/4khdhub.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Ultra-HD 4K HDR movies, latest OTT web series and multi-audio releases",
+    "highlights": [
+      "4K HDR",
+      "Web Series",
+      "Dual Audio"
+    ]
   },
   {
     "display_name": "Cinewood",
@@ -50,7 +74,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/1cinevood.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Fast streaming source for Bollywood, South Indian & Hindi-dubbed Hollywood films",
+    "highlights": [
+      "Hindi",
+      "Bollywood",
+      "South Dubbed"
+    ]
   },
   {
     "display_name": "World4uFree",
@@ -67,7 +97,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/katmovies.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Dual-audio Netflix & Amazon Prime web series plus action blockbusters",
+    "highlights": [
+      "Dual Audio",
+      "Web Series",
+      "Action"
+    ]
   },
   {
     "display_name": "MoviesMod",
@@ -75,7 +111,13 @@
     "version": "2.14",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/mod.png",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "Clean English library featuring HBO Max, Netflix, Prime & latest web series packs",
+    "highlights": [
+      "English",
+      "Web Series",
+      "Movies"
+    ]
   },
   {
     "display_name": "UHDMovies",
@@ -83,7 +125,13 @@
     "version": "2.2",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/uhd.webp",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "High-bitrate 4K UHD, 1080p Blu-Ray rips and complete TV season bundles",
+    "highlights": [
+      "4K UHD",
+      "High Bitrate",
+      "Seasons"
+    ]
   },
   {
     "display_name": "ProtonMovies",
@@ -125,7 +173,13 @@
     "hasSettings": true,
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/movieBoxWeb.png",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "Trending global movies & TV shows with fast stream playback and subtitles",
+    "highlights": [
+      "Trending",
+      "English",
+      "Subtitles"
+    ]
   },
   {
     "display_name": "GokuHD",
@@ -133,7 +187,13 @@
     "version": "1.7",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/gokuHD.png",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "Ad-free English streaming for ongoing TV series, trending shows and new movies",
+    "highlights": [
+      "English",
+      "TV Series",
+      "Ongoing"
+    ]
   },
   {
     "display_name": "DramaCool",
@@ -141,7 +201,13 @@
     "version": "1.4",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/dramacool.png",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "Top destination for Korean, Japanese & Chinese dramas with English subtitles",
+    "highlights": [
+      "K-Drama",
+      "Asian",
+      "ENG Sub"
+    ]
   },
   {
     "display_name": "MKVDrama",
@@ -159,7 +225,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/eonMovies.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "All-in-one Bollywood, Hollywood dual-audio and South Indian movie catalog",
+    "highlights": [
+      "Bollywood",
+      "Hollywood",
+      "South Indian"
+    ]
   },
   {
     "display_name": "Movies4U",
@@ -168,7 +240,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/movies4u.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Latest Hindi-English dual-audio movies and compressed HD web series seasons",
+    "highlights": [
+      "Dual Audio",
+      "Web Series",
+      "Hindi / Eng"
+    ]
   },
   {
     "display_name": "KmMovies",
@@ -186,7 +264,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/zeefliz.jpg",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Fast server hub for trending web series and newly released Hindi & English titles",
+    "highlights": [
+      "Web Series",
+      "Hindi",
+      "Fast Mirrors"
+    ]
   },
   {
     "display_name": "KatMovieFix",
@@ -212,7 +296,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/netflixMirror.webp",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Netflix mirror featuring original series, US shows dubbed in Hindi & blockbusters",
+    "highlights": [
+      "OTT Mirror",
+      "Hindi Dubbed",
+      "Originals"
+    ]
   },
   {
     "display_name": "PrimeMirror",
@@ -221,7 +311,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/primeMirror.webp",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Amazon Prime Video catalog with comedy shows, drama series & Indian originals",
+    "highlights": [
+      "OTT Mirror",
+      "Originals",
+      "Hindi / Eng"
+    ]
   },
   {
     "display_name": "DisneyMirror",
@@ -230,7 +326,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/disneyMirror.webp",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Disney+ & Hotstar Specials, Pixar animation and family adventure blockbusters",
+    "highlights": [
+      "OTT Mirror",
+      "Hotstar",
+      "Animation"
+    ]
   },
   {
     "display_name": "HdHub4u",
@@ -239,7 +341,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/hdhub4u.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Popular hub for latest Hollywood Hindi-dubbed films, South cinema & web series",
+    "highlights": [
+      "Hindi Dubbed",
+      "South Cinema",
+      "Web Series"
+    ]
   },
   {
     "display_name": "Ogomovies",
@@ -279,7 +387,13 @@
     "version": "1.4",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/moviezwap.png",
     "type": "india",
-    "disabled": false
+    "disabled": false,
+    "description": "Regional specialist for Telugu, Tamil & Hollywood Telugu-dubbed movies and series",
+    "highlights": [
+      "Telugu",
+      "Tamil",
+      "Regional"
+    ]
   },
   {
     "display_name": "ShowBox",
@@ -288,7 +402,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/showbox.png",
     "type": "english",
     "hasSettings": true,
-    "disabled": false
+    "disabled": false,
+    "description": "High-speed cloud streaming for 4K English blockbusters and multi-season TV series",
+    "highlights": [
+      "English",
+      "4K Cloud",
+      "TV Shows"
+    ]
   },
   {
     "display_name": "RidoMovies",
@@ -344,7 +464,13 @@
     "version": "1.5",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/kissKh.png",
     "type": "english",
-    "disabled": false
+    "disabled": false,
+    "description": "Curated library for K-Drama, C-Drama, Anime and top Hollywood hits with subs",
+    "highlights": [
+      "K-Drama",
+      "Anime",
+      "ENG Sub"
+    ]
   },
   {
     "display_name": "Dooflix",
@@ -361,7 +487,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/luxMovies.png",
     "type": "india",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "RogMovies catalog for Hindi 4K movies, Netflix originals & Prime Video series",
+    "highlights": [
+      "Hindi",
+      "4K Movies",
+      "OTT Hits"
+    ]
   },
   {
     "display_name": "TopMovies",
@@ -370,7 +502,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/topmovies.png",
     "type": "india",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Latest Bollywood releases alongside Hotstar, Netflix and Prime Video web series",
+    "highlights": [
+      "Bollywood",
+      "Web Series",
+      "Hindi"
+    ]
   },
   {
     "display_name": "GuardaHD",
@@ -413,7 +551,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/torrentio.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Multi-tracker P2P torrent indexer for high-quality 4K HDR & remux streams",
+    "highlights": [
+      "Torrents",
+      "4K HDR",
+      "Multi-Seed"
+    ]
   },
   {
     "display_name": "CineFreak",
@@ -430,7 +574,14 @@
     "value": "anikoto",
     "version": "2.2",
     "type": "anime",
-    "disabled": false
+    "disabled": false,
+    "description": "High-speed anime source with Sub & Dub HD episodes and Top Rated charts",
+    "highlights": [
+      "Anime",
+      "Sub & Dub",
+      "HD"
+    ],
+    "hasSettings": true
   },
   {
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/kickAssAnime.png",
@@ -438,7 +589,13 @@
     "value": "kickAssAnime",
     "version": "1.6",
     "type": "anime",
-    "disabled": false
+    "disabled": false,
+    "description": "Simulcast anime episodes with fast recent Sub and English Dub playback",
+    "highlights": [
+      "Anime",
+      "Simulcast",
+      "Sub & Dub"
+    ]
   },
   {
     "display_name": "AnimeSub+",
@@ -447,7 +604,13 @@
     "icon": "https://animesub.duckdns.org/assets/logo.png",
     "type": "anime",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Clean subbed anime catalog with top airing seasonal shows and mirrors",
+    "highlights": [
+      "Anime",
+      "ENG Sub",
+      "Seasonal"
+    ]
   },
   {
     "display_name": "Everything",
@@ -463,7 +626,13 @@
     "version": "1.2",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/castle.png",
     "type": "global",
-    "disabled": false
+    "disabled": false,
+    "description": "Global multi-category source for trending English & Hindi movies and TV shows",
+    "highlights": [
+      "Global",
+      "Movies",
+      "Series"
+    ]
   },
   {
     "display_name": "AnimeSalt",
@@ -472,7 +641,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/animesalt.png",
     "type": "anime",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Hindi, Tamil, Telugu & English dubbed anime series and animated feature films",
+    "highlights": [
+      "Hindi Anime",
+      "Regional Dub",
+      "Series"
+    ]
   },
   {
     "display_name": "AnimeWorld",
@@ -481,7 +656,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/animeworld.png",
     "type": "anime",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Hindi & multi-audio anime shows, classic kids cartoons and animated movies",
+    "highlights": [
+      "Hindi Anime",
+      "Cartoons",
+      "Multi-Audio"
+    ]
   },
   {
     "display_name": "MovieLinkBD",
@@ -489,7 +670,13 @@
     "version": "1.02",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/movielinkdb.png",
     "type": "india",
-    "disabled": false
+    "disabled": false,
+    "description": "Regional catalog covering Indian, Indonesian and international movies & series",
+    "highlights": [
+      "Regional",
+      "Multi-Lang",
+      "Movies & Series"
+    ]
   },
   {
     "display_name": "MX Player",
@@ -497,7 +684,13 @@
     "version": "1.3",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/mxplayer.png",
     "type": "india",
-    "disabled": false
+    "disabled": false,
+    "description": "MX Player originals, Hindi & Telugu movies, crime thrillers and drama shows",
+    "highlights": [
+      "Hindi",
+      "Telugu",
+      "MX Originals"
+    ]
   },
   {
     "display_name": "YouTube",
@@ -506,7 +699,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/youtube.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Stream YouTube trending videos, music, gaming & free movie trailers ad-free",
+    "highlights": [
+      "Videos",
+      "Music",
+      "Trailers"
+    ]
   },
   {
     "display_name": "Kartoons",
@@ -515,7 +714,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/kartoons.png",
     "type": "anime",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Animated TV shows, kids cartoons and family-friendly animated movies",
+    "highlights": [
+      "Cartoons",
+      "Kids",
+      "Animation"
+    ]
   },
   {
     "display_name": "1Flex",
@@ -533,7 +738,13 @@
     "type": "global",
     "disabled": false,
     "hasSettings": true,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Legal public-domain classic films, silent cinema, noir and vintage sci-fi archive",
+    "highlights": [
+      "Public Domain",
+      "Classics",
+      "Free Legal"
+    ]
   },
   {
     "display_name": "Rareanimes",
@@ -542,7 +753,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/rareanimes.png",
     "type": "india",
     "disabled": false,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Classic Hindi-dubbed retro anime series and nostalgic childhood cartoon shows",
+    "highlights": [
+      "Hindi Retro",
+      "Classic Anime",
+      "Nostalgia"
+    ]
   },
   {
     "display_name": "DurbinLive",
@@ -551,7 +768,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/durbinLive-square.jpg",
     "type": "global",
     "disabled": false,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Live sports streaming for Cricket TV, Football matches and global live channels",
+    "highlights": [
+      "Live Sports",
+      "Cricket & Football",
+      "Live TV"
+    ]
   },
   {
     "display_name": "LiveTG TV",
@@ -560,7 +783,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/liveTgTv.jpg",
     "type": "global",
     "disabled": false,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Live television channel directory covering news, sports & entertainment",
+    "highlights": [
+      "Live TV",
+      "Channels",
+      "Sports & News"
+    ]
   },
   {
     "display_name": "AniDream",
@@ -569,7 +798,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/aniDream.png",
     "type": "anime",
     "disabled": false,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Fast anime aggregator focused on newly aired episodes and ongoing simulcasts",
+    "highlights": [
+      "Anime",
+      "New Episodes",
+      "Simulcast"
+    ]
   },
   {
     "display_name": "ExtraFlix",
@@ -578,7 +813,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/extraflix.png",
     "type": "global",
     "disabled": false,
-    "moduleVersionHeader": true
+    "moduleVersionHeader": true,
+    "description": "Quick dual-audio Hollywood, Hindi movies and latest OTT web series mirrors",
+    "highlights": [
+      "Hindi Movies",
+      "Dual Audio",
+      "Web Series"
+    ]
   },
   {
     "display_name": "Kartoons2",
@@ -586,7 +827,13 @@
     "version": "1.01",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/kartoons.png",
     "type": "anime",
-    "disabled": false
+    "disabled": false,
+    "description": "Extended animation and kids cartoon catalog with popular full seasons",
+    "highlights": [
+      "Cartoons",
+      "Animation",
+      "Kids"
+    ]
   },
   {
     "display_name": "CNCVerse Bridge",
@@ -595,6 +842,12 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/cncverse.png",
     "type": "global",
     "disabled": false,
-    "hasSettings": true
+    "hasSettings": true,
+    "description": "Unified multi-provider bridge aggregating VegaMovies, HDHub4u, 4KHDHub & OTT",
+    "highlights": [
+      "All-in-One",
+      "Multi-Bridge",
+      "Hindi & Eng"
+    ]
   }
 ]
