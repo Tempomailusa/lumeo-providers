@@ -134,13 +134,17 @@ export async function hubcloudExtractor(
     const $vLink = cheerio.load(vLinkText);
 
     // Check if initial page contains any direct Gofile download button/links
-    const vLinkGofileBtns = $vLink("a[href*='gofile.io']");
-    for (const el of vLinkGofileBtns) {
-      const gfHref = $vLink(el).attr("href");
-      if (gfHref) {
-        const gfStream = await resolveGofileLink(gfHref, axios, providerContext);
-        if (gfStream && !streamLinks.some((s) => s.link === gfStream.link)) {
-          streamLinks.push(gfStream);
+    const vLinkGofileBtns = $vLink("a[href*='gofile.io']").toArray();
+    if (vLinkGofileBtns.length > 0) {
+      const gfResults = await Promise.allSettled(
+        vLinkGofileBtns.map(el => {
+          const gfHref = $vLink(el).attr("href");
+          return gfHref ? resolveGofileLink(gfHref, axios, providerContext) : Promise.resolve(null);
+        }),
+      );
+      for (const r of gfResults) {
+        if (r.status === "fulfilled" && r.value && !streamLinks.some((s) => s.link === r.value.link)) {
+          streamLinks.push(r.value);
         }
       }
     }
@@ -198,15 +202,13 @@ export async function hubcloudExtractor(
     const $ = cheerio.load(vcloudText);
     // console.log("vcloudRes", $.text());
 
-    const linkClass = $(".btn-success.btn-lg.h6,.btn-danger,.btn-secondary");
-    for (const element of linkClass) {
-      const itm = $(element);
-      let link = itm.attr("href") || "";
-
+    const linkClass = $(".btn-success.btn-lg.h6,.btn-danger,.btn-secondary").toArray();
+    const resolveMirrorLink = async (btnLink: string): Promise<void> => {
+      let resolved = btnLink;
       switch (true) {
-        case link?.includes("pixeld"):
-          console.log("Pixeldrain link found:", link);
-          if (!link?.includes("api")) {
+        case resolved?.includes("pixeld"):
+          console.log("Pixeldrain link found:", resolved);
+          if (!resolved?.includes("api")) {
             const redirectedPixelDrainUrl = getRedirectedPixelDrainUrl(
               vLinkText,
               vcloudText,
@@ -216,67 +218,75 @@ export async function hubcloudExtractor(
                 "Special case for token negn6f",
                 redirectedPixelDrainUrl,
               );
-              link = redirectedPixelDrainUrl;
+              resolved = redirectedPixelDrainUrl;
             }
 
-            const token = link.split("/").pop()?.split("?")[0];
-            const baseUrl = link.split("/").slice(0, -2).join("/");
-            link = `${baseUrl}/api/file/${token}?download`;
+            const token = resolved.split("/").pop()?.split("?")[0];
+            const pdBase = resolved.split("/").slice(0, -2).join("/");
+            resolved = `${pdBase}/api/file/${token}?download`;
           }
-          streamLinks.push({ server: "Pixeldrain", link: link, type: "mkv" });
+          streamLinks.push({ server: "Pixeldrain", link: resolved, type: "mkv" });
           break;
 
-        case link?.includes(".dev") && !link?.includes("/?id="):
-          streamLinks.push({ server: "CF Worker", link: link, type: "mkv" });
+        case resolved?.includes(".dev") && !resolved?.includes("/?id="):
+          streamLinks.push({ server: "CF Worker", link: resolved, type: "mkv" });
           break;
 
-        case link?.includes("hubcloud") || link?.includes("/?id="):
+        case resolved?.includes("hubcloud") || resolved?.includes("/?id="):
           try {
-            let newLink = link;
-
-            // 1. Try fetch with redirect: "follow" (ideal for mobile WebWorkers)
+            let newLink = resolved;
+            const fastCtrl = new AbortController();
+            const onParentAbort = () => fastCtrl.abort();
+            signal?.addEventListener?.("abort", onParentAbort, { once: true });
+            const fastTimer = setTimeout(() => fastCtrl.abort(), 4500);
             try {
               if (typeof fetch !== "undefined") {
-                const fRes = await fetch(link, {
-                  headers,
-                  signal,
-                  redirect: "follow",
-                });
-                if (fRes.url && fRes.url.includes("googleusercontent")) {
-                  newLink = fRes.url.split("?link=")[1] || fRes.url;
-                } else if (fRes.url && fRes.url !== link) {
-                  newLink = fRes.url;
-                }
-              }
-            } catch { }
-
-            // 2. Fallback to axios with maxRedirects: 0 (for Node/desktop)
-            if (!newLink.includes("googleusercontent")) {
-              try {
-                const res1 = await axios.get(newLink, {
-                  headers,
-                  signal,
-                  maxRedirects: 0,
-                  validateStatus: (s: number) => s >= 200 && s < 400,
-                });
-                if (res1.headers?.["location"]) {
-                  newLink = res1.headers["location"];
-                }
-                if (newLink.includes("googleusercontent")) {
-                  newLink = newLink.split("?link=")[1] || newLink;
-                } else if (newLink.includes("http")) {
-                  const res2 = await axios.get(newLink, {
+                try {
+                  const fRes = await fetch(resolved, {
                     headers,
-                    signal,
+                    signal: fastCtrl.signal,
+                    redirect: "follow",
+                  });
+                  if (fRes.url && fRes.url.includes("googleusercontent")) {
+                    newLink = fRes.url.split("?link=")[1] || fRes.url;
+                  } else if (fRes.url && fRes.url !== resolved) {
+                    newLink = fRes.url;
+                  }
+                } catch {}
+              }
+
+              if (!newLink.includes("googleusercontent") && !fastCtrl.signal.aborted) {
+                try {
+                  const res1 = await axios.get(newLink, {
+                    headers,
+                    signal: fastCtrl.signal,
+                    timeout: 4000,
                     maxRedirects: 0,
                     validateStatus: (s: number) => s >= 200 && s < 400,
                   });
-                  if (res2.headers?.["location"]) {
-                    const loc2 = res2.headers["location"];
-                    newLink = loc2.includes("?link=") ? loc2.split("?link=")[1] : loc2;
+                  if (res1.headers?.["location"]) {
+                    newLink = res1.headers["location"];
                   }
-                }
-              } catch { }
+                  if (newLink.includes("googleusercontent")) {
+                    newLink = newLink.split("?link=")[1] || newLink;
+                  } else if (newLink.includes("http") && !fastCtrl.signal.aborted) {
+                    const res2 = await axios.get(newLink, {
+                      headers,
+                      signal: fastCtrl.signal,
+                      timeout: 4000,
+                      maxRedirects: 0,
+                      validateStatus: (s: number) => s >= 200 && s < 400,
+                    });
+                    if (res2.headers?.["location"]) {
+                      const loc2 = res2.headers["location"];
+                      newLink = loc2.includes("?link=") ? loc2.split("?link=")[1] : loc2;
+                    }
+                  }
+                } catch {}
+              }
+            } finally {
+              clearTimeout(fastTimer);
+              signal?.removeEventListener?.("abort", onParentAbort);
             }
 
             if (newLink.includes("?link=")) {
@@ -293,9 +303,9 @@ export async function hubcloudExtractor(
           }
           break;
 
-        case link?.includes("gofile.io"):
+        case resolved?.includes("gofile.io"):
           try {
-            const gfStream = await resolveGofileLink(link, axios, providerContext);
+            const gfStream = await resolveGofileLink(resolved, axios, providerContext);
             if (gfStream && !streamLinks.some((s) => s.link === gfStream.link)) {
               streamLinks.push(gfStream);
             }
@@ -304,30 +314,36 @@ export async function hubcloudExtractor(
           }
           break;
 
-        case link?.includes("cloudflarestorage"):
-          streamLinks.push({ server: "CF Storage", link: link, type: "mkv" });
+        case resolved?.includes("cloudflarestorage"):
+          streamLinks.push({ server: "CF Storage", link: resolved, type: "mkv" });
           break;
 
-        case link?.includes("fastdl") || link?.includes("fsl."):
-          streamLinks.push({ server: "FastDl", link: link, type: "mkv" });
+        case resolved?.includes("fastdl") || resolved?.includes("fsl."):
+          streamLinks.push({ server: "FastDl", link: resolved, type: "mkv" });
           break;
 
-        case link.includes("hubcdn") && !link.includes("/?id="):
+        case resolved.includes("hubcdn") && !resolved.includes("/?id="):
           streamLinks.push({
             server: "HubCdn",
-            link: link,
+            link: resolved,
             type: "mkv",
           });
           break;
 
         default:
-          if (link?.includes(".mkv") || link?.includes("?token=")) {
-            const serverName = "CF Worker";
-            streamLinks.push({ server: serverName, link: link, type: "mkv" });
+          if (resolved?.includes(".mkv") || resolved?.includes("?token=")) {
+            streamLinks.push({ server: "CF Worker", link: resolved, type: "mkv" });
           }
           break;
       }
-    }
+    };
+
+    await Promise.allSettled(
+      linkClass.map(el => {
+        const href = $(el).attr("href") || "";
+        return href ? resolveMirrorLink(href) : Promise.resolve();
+      }),
+    );
 
     let preferredServer = "auto";
     try {
