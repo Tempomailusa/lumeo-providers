@@ -169,7 +169,7 @@
   {
     "display_name": "MovieBox Web",
     "value": "movieBoxWeb",
-    "version": "2.10",
+    "version": "2.14",
     "hasSettings": true,
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/movieBoxWeb.png",
     "type": "global",
@@ -260,7 +260,7 @@
   {
     "display_name": "Zeefliz",
     "value": "zeefliz",
-    "version": "1.40",
+    "version": "1.41",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/zeefliz.jpg",
     "type": "global",
     "disabled": false,
@@ -292,7 +292,7 @@
   {
     "display_name": "NetflixMirror",
     "value": "netflixMirror",
-    "version": "2.11",
+    "version": "2.12",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/netflixMirror.webp",
     "type": "global",
     "disabled": false,
@@ -307,7 +307,7 @@
   {
     "display_name": "PrimeMirror",
     "value": "primeMirror",
-    "version": "2.10",
+    "version": "2.11",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/primeMirror.webp",
     "type": "global",
     "disabled": false,
@@ -322,7 +322,7 @@
   {
     "display_name": "DisneyMirror",
     "value": "disneyMirror",
-    "version": "2.2",
+    "version": "2.3",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/disneyMirror.webp",
     "type": "global",
     "disabled": false,
@@ -572,7 +572,7 @@
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/anikoto.png",
     "display_name": "Anikoto",
     "value": "anikoto",
-    "version": "2.2",
+    "version": "2.3",
     "type": "anime",
     "disabled": false,
     "description": "High-speed anime source with Sub & Dub HD episodes and Top Rated charts",
@@ -725,10 +725,10 @@
   {
     "display_name": "1Flex",
     "value": "1flex",
-    "version": "1.0.6",
+    "version": "1.1.1",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/1flex.png",
     "type": "global",
-    "disabled": true
+    "disabled": false
   },
   {
     "display_name": "Internet Archive",
@@ -767,7 +767,7 @@
     "version": "1.4",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/durbinLive-square.jpg",
     "type": "global",
-    "disabled": false,
+    "disabled": true,
     "moduleVersionHeader": true,
     "description": "Live sports streaming for Cricket TV, Football matches and global live channels",
     "highlights": [
@@ -838,7 +838,7 @@
   {
     "display_name": "CNCVerse Bridge",
     "value": "cncverse",
-    "version": "1.0",
+    "version": "1.7",
     "icon": "https://cdn.jsdelivr.net/gh/Tempomailusa/lumeo-providers@main/assets/cncverse.png",
     "type": "global",
     "disabled": false,
