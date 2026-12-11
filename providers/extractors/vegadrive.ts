@@ -7,7 +7,8 @@ import { buzzheavierExtractor } from './buzzheavier';
 export async function vegadriveExtractor(
   vegadriveUrl: string,
   axios: AxiosInstance,
-  ctx: ProviderContext
+  ctx: ProviderContext,
+  signal?: AbortSignal
 ): Promise<Stream[]> {
   const streams: Stream[] = [];
   try {
@@ -27,6 +28,8 @@ export async function vegadriveExtractor(
     for (let redirects = 0; ; redirects++) {
       pageRes = await axios.get(finalUrl, {
         headers: baseHeaders,
+        signal,
+        timeout: 8000,
         maxRedirects: 0,
         validateStatus: (status: number) => status >= 200 && status < 400,
       });
@@ -68,6 +71,8 @@ export async function vegadriveExtractor(
           const dUrl = `${vdBase}/d/${shareId}/${provider}`;
           const dRes = await axios.get(dUrl, {
             headers: reqHeaders,
+            signal,
+            timeout: 8000,
             maxRedirects: 0,
             validateStatus: (s: number) => s >= 200 && s < 400,
           });
@@ -81,6 +86,8 @@ export async function vegadriveExtractor(
           if (targetLoc.includes('__vega_bridge')) {
             const bridgeRes = await axios.get(targetLoc, {
               headers: reqHeaders,
+              signal,
+              timeout: 8000,
               maxRedirects: 0,
               validateStatus: (s: number) => s >= 200 && s < 400,
             });
@@ -93,7 +100,7 @@ export async function vegadriveExtractor(
           if (!targetLoc) return;
 
           if (provider === 'buzzheavier') {
-            const resolved = await buzzheavierExtractor(targetLoc, axios, ctx);
+            const resolved = await buzzheavierExtractor(targetLoc, axios, ctx, signal);
             if (resolved) streams.push(resolved);
           } else if (provider === 'pixeldrain') {
             const pxMatch =

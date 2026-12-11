@@ -30,6 +30,7 @@ async function getOrFetchGenerateWT(axios: any): Promise<(token: string) => stri
         "User-Agent": GOFILE_USER_AGENT,
         Referer: "https://gofile.io/",
       },
+      timeout: 7000,
     });
 
     const code = res.data;
@@ -88,6 +89,7 @@ async function getOrFetchToken(axios: any, providerContext?: any): Promise<strin
         Origin: "https://gofile.io",
         Referer: "https://gofile.io/",
       },
+      timeout: 7000,
     },
   );
   const token = accountResponse.data?.data?.token;
@@ -141,6 +143,7 @@ export async function gofileExtractor(
         "X-BL": GOFILE_LANGUAGE,
         "X-Website-Token": websiteToken,
       },
+      timeout: 8000,
     });
 
     if (response.data?.status !== "ok") {

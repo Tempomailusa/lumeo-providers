@@ -11,7 +11,7 @@ export async function gdflixExtractor(
   try {
     let wafCookies: string | undefined;
     try {
-      await axios.get(link, { headers, signal });
+      await axios.get(link, { headers, signal, timeout: 9000 });
     } catch (error: any) {
       if (error.response?.status === 403 && providerContext?.openWebView) {
         console.log("gdflix: WAF detected (403), using solver...");
@@ -34,7 +34,7 @@ export async function gdflixExtractor(
     }
 
     const streamLinks: any[] = [];
-    const res = await axios(`${link}`, { headers, signal });
+    const res = await axios(`${link}`, { headers, signal, timeout: 9000 });
     console.log("gdflixExtractor", link);
     const data = res.data;
     let $drive = cheerio.load(data);
@@ -48,7 +48,7 @@ export async function gdflixExtractor(
 
       console.log("newLink", newLink);
       if (newLink) {
-        const newRes = await axios.get(newLink, { headers, signal });
+        const newRes = await axios.get(newLink, { headers, signal, timeout: 9000 });
         $drive = cheerio.load(newRes.data);
       }
     }
@@ -100,7 +100,7 @@ export async function gdflixExtractor(
       const resumeDrive = $drive(".btn-secondary").attr("href") || "";
       console.log("resumeDrive", resumeDrive);
       if (resumeDrive.includes("indexbot")) {
-        const resumeBotRes = await axios.get(resumeDrive, { headers });
+        const resumeBotRes = await axios.get(resumeDrive, { headers, signal, timeout: 9000 });
         const resumeBotToken = resumeBotRes.data.match(
           /formData\.append\('token', '([a-f0-9]+)'\)/,
         )[1];
@@ -110,17 +110,13 @@ export async function gdflixExtractor(
           /fetch\('\/download\?id=([a-zA-Z0-9\/+]+)'/,
         )[1];
         const resumeBotBaseUrl = resumeDrive.split("/download")[0];
-        // console.log(
-        //   'resumeBotPath',
-        //   resumeBotBaseUrl + '/download?id=' + resumeBotPath,
-        // );
-        // console.log('resumeBotBody', resumeBotToken);
 
         const resumeBotDownload = await fetch(
           resumeBotBaseUrl + "/download?id=" + resumeBotPath,
           {
             method: "POST",
             body: resumeBotBody,
+            signal,
             headers: {
               Referer: resumeDrive,
               Cookie: "PHPSESSID=7e9658ce7c805dab5bbcea9046f7f308",
@@ -136,7 +132,7 @@ export async function gdflixExtractor(
         });
       } else {
         const url = baseUrl + resumeDrive;
-        const resumeDriveRes = await axios.get(url, { headers });
+        const resumeDriveRes = await axios.get(url, { headers, signal, timeout: 9000 });
         const resumeDriveHtml = resumeDriveRes.data;
         const $resumeDrive = cheerio.load(resumeDriveHtml);
         const resumeLink = $resumeDrive(".btn-success").attr("href");

@@ -97,7 +97,7 @@ export async function hubcloudExtractor(
 
     let vLinkRes: any;
     try {
-      vLinkRes = await axios(`${link}`, { headers, signal });
+      vLinkRes = await axios(`${link}`, { headers, signal, timeout: 10000 });
     } catch (error: any) {
       if (error.response?.status === 403) {
         if (openWebView) {
@@ -118,7 +118,7 @@ export async function hubcloudExtractor(
           headers["Cookie"] =
             (headers["Cookie"] ? headers["Cookie"] + "; " : "") +
             wafResult.cookies;
-          vLinkRes = await axios(`${link}`, { headers, signal });
+          vLinkRes = await axios(`${link}`, { headers, signal, timeout: 10000 });
         } else {
           console.log(
             `hubcloudExtractor: 403 Forbidden for ${link}, but openWebView solver is not available!`,
@@ -170,7 +170,7 @@ export async function hubcloudExtractor(
     let vcloudText = "";
     if (vcloudLink && !vcloudLink.includes("gofile.io") && vcloudLink !== link) {
       try {
-        const vcloudRes = await axios.get(vcloudLink, { headers, signal });
+        const vcloudRes = await axios.get(vcloudLink, { headers, signal, timeout: 10000 });
         vcloudText = vcloudRes.data;
       } catch (error: any) {
         if (error.response?.status === 403 && openWebView) {
@@ -192,7 +192,7 @@ export async function hubcloudExtractor(
           headers["Cookie"] =
             (headers["Cookie"] ? headers["Cookie"] + "; " : "") +
             wafResult.cookies;
-          const retryRes = await axios.get(vcloudLink, { headers, signal });
+          const retryRes = await axios.get(vcloudLink, { headers, signal, timeout: 10000 });
           vcloudText = retryRes.data;
         } else {
           throw error;

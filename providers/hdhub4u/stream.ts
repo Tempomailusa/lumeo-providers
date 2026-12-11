@@ -69,7 +69,7 @@ export async function getStream({
   }
 
   if (link.includes("hubdrive")) {
-    const hubdriveRes = await axios.get(link, { headers, signal });
+    const hubdriveRes = await axios.get(link, { headers, signal, timeout: 10000 });
     const hubdriveText = hubdriveRes.data;
     const $ = cheerio.load(hubdriveText);
     hubdriveLink =
@@ -78,7 +78,7 @@ export async function getStream({
     let currentLink = link;
     let text = "";
     try {
-      const res = await axios.get(currentLink, { headers, signal });
+      const res = await axios.get(currentLink, { headers, signal, timeout: 10000 });
       text = res.data || "";
 
       // Check for reurl in script
@@ -88,6 +88,7 @@ export async function getStream({
         const res2 = await axios.get(currentLink, {
           headers: { ...headers, Referer: link },
           signal,
+          timeout: 10000,
         });
         text = res2.data || "";
       }

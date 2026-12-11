@@ -8,18 +8,7 @@ const defaultHeaders = {
   "accept-language": "en-US,en;q=0.9",
   "cache-control": "no-cache",
   pragma: "no-cache",
-  priority: "u=0, i",
-  "sec-ch-ua":
-    '"Microsoft Edge";v="147", "Not.A/Brand";v="8", "Chromium";v="147"',
-  "sec-ch-ua-mobile": "?0",
-  "sec-ch-ua-platform": '"Windows"',
-  "sec-fetch-dest": "document",
-  "sec-fetch-mode": "navigate",
-  "sec-fetch-site": "same-origin",
-  "sec-fetch-user": "?1",
   "upgrade-insecure-requests": "1",
-  cookie: "Antiddos-systems-DH=395a53ac840ad21dff778291a3ffae36",
-  Referer: "https://movies4u.vg/category/web-series/",
 };
 
 // --- Normal catalog posts ---
@@ -91,10 +80,15 @@ async function fetchPosts({
       url = `${baseUrl}${page > 1 ? `/page/${page}` : ""}`;
     }
 
-    const { axios, cheerio } = providerContext;
+    const { axios, cheerio, commonHeaders } = providerContext;
     let res = await axios.get(url, {
-      headers: defaultHeaders,
+      headers: {
+        ...commonHeaders,
+        ...defaultHeaders,
+        Referer: `${baseUrl}/`,
+      },
       signal,
+      timeout: 12000,
       maxRedirects: 5,
     });
 

@@ -37,7 +37,7 @@ export const getSearchPosts = async ({
   providerContext: ProviderContext;
 }): Promise<Post[]> => {
   const baseUrl = await getBaseUrl("UhdMovies");
-  const url = `${baseUrl}/search/${searchQuery}/page/${page}/`;
+  const url = `${baseUrl}/search/${encodeURIComponent(searchQuery.trim())}/page/${page}/`;
 
   return posts(baseUrl, url, signal, providerContext, "search posts");
 };
@@ -47,12 +47,17 @@ async function getWithWAF(
   axios: any,
   openWebView: any,
   headers: any,
+  signal?: AbortSignal,
 ): Promise<any> {
   const baseUrl = url.split("/").slice(0, 3).join("/");
   try {
-    return await axios.get(url, { headers: { ...headers, Referer: baseUrl } });
+    return await axios.get(url, {
+      headers: { ...headers, Referer: baseUrl },
+      signal,
+      timeout: 12000,
+    });
   } catch (error: any) {
-    if (error.response?.status === 403 && openWebView) {
+    if (error.response?.status === 403 && openWebView && !signal?.aborted) {
       console.log(`WAF detected (403) for ${url}, using solver...`);
       const wafResult = await openWebView(baseUrl, {
         title: "Solve the captcha below and click done",
@@ -63,6 +68,8 @@ async function getWithWAF(
       });
       return await axios.get(url, {
         headers: { ...headers, Referer: baseUrl, Cookie: wafResult.cookie },
+        signal,
+        timeout: 12000,
       });
     }
     throw error;
@@ -78,7 +85,7 @@ async function posts(
 ): Promise<Post[]> {
   try {
     const { axios, cheerio, openWebView, commonHeaders } = providerContext;
-    const res = await getWithWAF(url, axios, openWebView, commonHeaders);
+    const res = await getWithWAF(url, axios, openWebView, commonHeaders, signal);
     const html = res.data;
     const $ = cheerio.load(html);
     const uhdCatalog: Post[] = [];

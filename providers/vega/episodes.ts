@@ -6,9 +6,11 @@ import { enrichEpisodesWithSkipTimings } from "../theintrodb";
 
 export const getEpisodes = async function ({
   url,
+  signal,
   providerContext,
 }: {
   url: string;
+  signal?: AbortSignal;
   providerContext: ProviderContext;
 }): Promise<EpisodeLink[]> {
   const { axios, cheerio, commonHeaders: headers } = providerContext;
@@ -16,6 +18,8 @@ export const getEpisodes = async function ({
   try {
     const context = readEpisodeContext(url);
     const res = await axios.get(context.requestUrl, {
+      signal,
+      timeout: 12000,
       headers: {
         ...headers,
         cookie:

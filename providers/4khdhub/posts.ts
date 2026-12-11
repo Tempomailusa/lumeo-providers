@@ -14,11 +14,11 @@ export const getPosts = async function ({
   signal: AbortSignal;
   providerContext: ProviderContext;
 }): Promise<Post[]> {
-  const { cheerio } = providerContext;
+  const { axios, cheerio, commonHeaders } = providerContext;
   const baseUrl = await getBaseUrl("4khdhub");
   const url = `${baseUrl + filter}/page/${page}`;
   console.log("4khdhubGetPosts url", url);
-  return posts({ baseUrl, url, signal, cheerio, operation: "posts" });
+  return posts({ baseUrl, url, signal, axios, cheerio, commonHeaders, operation: "posts" });
 };
 
 export const getSearchPosts = async function ({
@@ -33,35 +33,58 @@ export const getSearchPosts = async function ({
   signal: AbortSignal;
   providerContext: ProviderContext;
 }): Promise<Post[]> {
-  const { cheerio } = providerContext;
+  const { axios, cheerio, commonHeaders } = providerContext;
   const baseUrl = await getBaseUrl("4khdhub");
+  const encodedQuery = encodeURIComponent(searchQuery.trim());
   const url =
     page == 1
-      ? `${baseUrl}/?s=${searchQuery}`
-      : `${baseUrl}/page/${page}?s=${searchQuery}`;
+      ? `${baseUrl}/?s=${encodedQuery}`
+      : `${baseUrl}/page/${page}?s=${encodedQuery}`;
   console.log("4khdhubGetSearchPosts url", url);
-  return posts({ baseUrl, url, signal, cheerio, operation: "search posts" });
+  return posts({ baseUrl, url, signal, axios, cheerio, commonHeaders, operation: "search posts" });
 };
 
 async function posts({
   baseUrl,
   url,
   signal,
+  axios,
   cheerio,
+  commonHeaders,
   operation,
 }: {
   baseUrl: string;
   url: string;
   signal: AbortSignal;
+  axios: ProviderContext["axios"];
   cheerio: ProviderContext["cheerio"];
+  commonHeaders?: Record<string, string>;
   operation: string;
 }): Promise<Post[]> {
   try {
-    const res = await fetch(url, { signal });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status} ${res.statusText} | URL ${url}`);
+    let data = "";
+    try {
+      const res = await axios.get(url, {
+        headers: {
+          ...commonHeaders,
+          Referer: `${baseUrl}/`,
+        },
+        signal,
+        timeout: 12000,
+      });
+      data = typeof res.data === "string" ? res.data : String(res.data || "");
+    } catch (axiosErr) {
+      const res = await fetch(url, {
+        signal,
+        headers: commonHeaders,
+      });
+      if (!res.ok) {
+        throw axiosErr instanceof Error
+          ? axiosErr
+          : new Error(`HTTP ${res.status} ${res.statusText} | URL ${url}`);
+      }
+      data = await res.text();
     }
-    const data = await res.text();
     const $ = cheerio.load(data);
     const catalog: Post[] = [];
     $(".card-grid")

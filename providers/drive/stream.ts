@@ -20,7 +20,7 @@ export const getStream = async function ({
   try {
     // If it's an archive or intermediate landing page, unwrap it first
     if (!url.includes("hubcloud") && !url.includes("gdflix")) {
-      const res = await axios.get(url, { headers });
+      const res = await axios.get(url, { headers, signal, timeout: 10000 });
       const html = res.data;
       const $ = cheerio.load(html);
 
@@ -73,7 +73,7 @@ export const getStream = async function ({
     }
 
     // Final fallback if redirect was still pointing to another intermediate page
-    const res2 = await axios.get(url, { headers });
+    const res2 = await axios.get(url, { headers, signal, timeout: 10000 });
     const $2 = cheerio.load(res2.data);
     const finalHubcloud =
       $2('a[href*="hubcloud"]').attr("href") ||

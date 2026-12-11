@@ -15,6 +15,7 @@ export const getPosts = async function ({
 }): Promise<Post[]> {
   const { axios } = providerContext;
   const baseUrl = await getBaseUrl("consumet");
+  if (!baseUrl) return [];
   const url = `${baseUrl + filter}?page=${page}`;
   return posts({ url, signal, axios });
 };
@@ -33,7 +34,8 @@ export const getSearchPosts = async function ({
 }): Promise<Post[]> {
   const { axios } = providerContext;
   const baseUrl = await getBaseUrl("consumet");
-  const url = `${baseUrl}/anime/zoro/${searchQuery}?page=${page}`;
+  if (!baseUrl) return [];
+  const url = `${baseUrl}/anime/zoro/${encodeURIComponent(searchQuery)}?page=${page}`;
   return posts({ url, signal, axios });
 };
 

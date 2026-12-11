@@ -57,7 +57,7 @@ export async function getStream({
 
     if (vegadriveUrl) {
       try {
-        const vdStreams = await vegadriveExtractor(vegadriveUrl, axios, providerContext);
+        const vdStreams = await vegadriveExtractor(vegadriveUrl, axios, providerContext, signal);
         if (Array.isArray(vdStreams)) {
           for (const s of vdStreams) {
             if (!streamLinks.some((existing) => existing.link === s.link)) {
@@ -125,7 +125,7 @@ export async function getStream({
         const pageVdLink = vegadriveAnchor.attr("href");
         if (pageVdLink) {
           try {
-            const vdStreams = await vegadriveExtractor(pageVdLink, axios, providerContext);
+            const vdStreams = await vegadriveExtractor(pageVdLink, axios, providerContext, signal);
             if (Array.isArray(vdStreams)) {
               for (const s of vdStreams) {
                 if (!streamLinks.some((existing) => existing.link === s.link)) {

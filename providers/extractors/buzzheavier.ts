@@ -6,6 +6,7 @@ export async function buzzheavierExtractor(
   link: string,
   axios: AxiosInstance,
   ctx: ProviderContext,
+  signal?: AbortSignal,
 ): Promise<Stream | null> {
   try {
     const pageUrl = new URL(link);
@@ -14,7 +15,7 @@ export async function buzzheavierExtractor(
       ...ctx.commonHeaders,
       Referer: pageUrl.origin + '/',
     };
-    const page = await axios.get(pageUrl.href, {headers});
+    const page = await axios.get(pageUrl.href, {headers, signal, timeout: 8000});
     const $ = ctx.cheerio.load(page.data);
     const path = $('a.download-btn').attr('hx-get');
     if (!path) return null;
@@ -32,6 +33,8 @@ export async function buzzheavierExtractor(
         ...(cookie ? {Cookie: cookie} : {}),
       },
       maxRedirects: 0,
+      signal,
+      timeout: 8000,
       validateStatus: (status: number) => status >= 200 && status < 400,
     });
     const target = response.headers?.['hx-redirect'] || response.headers?.location;

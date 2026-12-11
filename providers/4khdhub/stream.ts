@@ -31,13 +31,13 @@ export async function getStream({
 
   let hubdriveLink = "";
   if (link.includes("hubdrive")) {
-    const hubdriveRes = await axios.get(link, { headers, signal });
+    const hubdriveRes = await axios.get(link, { headers, signal, timeout: 10000 });
     const hubdriveText = hubdriveRes.data;
     const $ = cheerio.load(hubdriveText);
     hubdriveLink =
       $(".btn.btn-primary.btn-user.btn-success1.m-1").attr("href") || link;
   } else {
-    const res = await axios.get(link, { headers, signal });
+    const res = await axios.get(link, { headers, signal, timeout: 10000 });
     const text = res.data;
     const encryptedString = text.split("s('o','")?.[1]?.split("',180")?.[0];
     const decodedString: any = decodeString(encryptedString) || link;
@@ -58,7 +58,7 @@ export async function getStream({
         "4khdhub",
       );
     }
-    const redirectLinkRes = await axios.get(redirectLink, { headers, signal });
+    const redirectLinkRes = await axios.get(redirectLink, { headers, signal, timeout: 10000 });
     const redirectLinkText = redirectLinkRes.data;
     const $ = cheerio.load(redirectLinkText);
     hubdriveLink =
@@ -67,7 +67,7 @@ export async function getStream({
         /href="(https:\/\/hubcloud\.[^\/]+\/drive\/[^"]+)"/,
       )?.[1] || "";
     if (hubdriveLink.includes("hubdrive")) {
-      const hubdriveRes = await axios.get(hubdriveLink, { headers, signal });
+      const hubdriveRes = await axios.get(hubdriveLink, { headers, signal, timeout: 10000 });
       const hubdriveText = hubdriveRes.data;
       const $$ = cheerio.load(hubdriveText);
       hubdriveLink =
@@ -75,7 +75,7 @@ export async function getStream({
         hubdriveLink;
     }
   }
-  const hubdriveLinkRes = await axios.get(hubdriveLink, { headers, signal });
+  const hubdriveLinkRes = await axios.get(hubdriveLink, { headers, signal, timeout: 10000 });
   const hubcloudText = hubdriveLinkRes.data;
   const hubcloudLink =
     hubcloudText.match(
