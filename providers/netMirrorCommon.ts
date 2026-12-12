@@ -339,12 +339,18 @@ export const unlockNetMirrorMobileSession = async (
     pollIntervalMs?: number;
     maxWaitMs?: number;
     maxWaitingClickPolls?: number;
+    signal?: AbortSignal;
   }
 ): Promise<string | undefined> => {
   const { axios, kvStore } = providerContext;
   const pollIntervalMs = options?.pollIntervalMs ?? 2000;
-  const maxWaitMs = options?.maxWaitMs ?? 45000;
+  const maxWaitMs = options?.maxWaitMs ?? 28000;
   const maxWaitingClickPolls = options?.maxWaitingClickPolls ?? 5;
+  const signal = options?.signal;
+
+  if (signal?.aborted) {
+    return undefined;
+  }
 
   try {
     const homeRes = await axios.get(`${baseUrl}/mobile/home?app=1`, {
@@ -353,6 +359,7 @@ export const unlockNetMirrorMobileSession = async (
         "X-Requested-With": "com.netmirror.app",
         Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       },
+      signal,
       timeout: 8000,
     });
 
@@ -405,8 +412,14 @@ export const unlockNetMirrorMobileSession = async (
     let waitingClickCount = 0;
 
     while (Date.now() - startTime < maxWaitMs) {
+      if (signal?.aborted) {
+        return undefined;
+      }
       if (pollIntervalMs > 0) {
         await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
+      }
+      if (signal?.aborted) {
+        return undefined;
       }
       try {
         const vRes = await axios.post(
@@ -421,6 +434,7 @@ export const unlockNetMirrorMobileSession = async (
               Origin: baseUrl,
               Cookie: pollCookie,
             },
+            signal,
             validateStatus: () => true,
             timeout: 5000,
           }
@@ -481,11 +495,12 @@ const unlockPromises = new Map<string, Promise<string | undefined>>();
 
 const unlockSharedSession = (
   providerContext: ProviderContext,
-  baseUrl: string
+  baseUrl: string,
+  signal?: AbortSignal
 ): Promise<string | undefined> => {
   let promise = unlockPromises.get(baseUrl);
   if (!promise) {
-    promise = unlockNetMirrorMobileSession(providerContext, baseUrl).finally(() => {
+    promise = unlockNetMirrorMobileSession(providerContext, baseUrl, { signal }).finally(() => {
       unlockPromises.delete(baseUrl);
     });
     unlockPromises.set(baseUrl, promise);
@@ -509,7 +524,8 @@ const usableSessionToken = (value: unknown): string | undefined => {
 export const getNetMirrorCookie = async (
   providerContext: ProviderContext,
   ott: NetMirrorOtt,
-  unlockIfMissing = true
+  unlockIfMissing = true,
+  signal?: AbortSignal
 ): Promise<string> => {
   const { kvStore } = providerContext;
   const baseUrl = await getNetMirrorBaseUrl(providerContext);
@@ -539,7 +555,7 @@ export const getNetMirrorCookie = async (
   }
 
   if (!t_hash_t && unlockIfMissing) {
-    t_hash_t = await unlockSharedSession(providerContext, baseUrl);
+    t_hash_t = await unlockSharedSession(providerContext, baseUrl, signal);
     if (t_hash_t) {
       await persistSessionToken(kvStore, t_hash_t);
     }
@@ -775,7 +791,8 @@ const parseHtmlTrays = (html: string, cheerio: any): HomeTray[] => {
 
 export const getCachedHomeTrays = async (
   providerContext: ProviderContext,
-  prefix: NetMirrorOtt
+  prefix: NetMirrorOtt,
+  signal?: AbortSignal
 ): Promise<HomeTray[]> => {
   const cached = homeTrayCache.get(prefix);
   if (cached && Date.now() - cached.timestamp < 900000) {
@@ -809,6 +826,7 @@ export const getCachedHomeTrays = async (
 
       const res = await axios.get(url, {
         headers: homeHeaders,
+        signal,
         timeout: 10000,
       });
 
@@ -828,7 +846,7 @@ export const getCachedHomeTrays = async (
           } catch {}
         }
 
-        const newCookie = await unlockSharedSession(providerContext, baseUrl);
+        const newCookie = await unlockSharedSession(providerContext, baseUrl, signal);
 
         if (newCookie && !newCookie.includes("::99")) {
           const freshCookies = `t_hash_t=${newCookie}; hd=on; ott=${prefix === "hs" ? "dp" : prefix === "pv" ? "pv" : "nf"}`;
@@ -909,7 +927,7 @@ export const netMirrorGetPosts = async ({
     const cleanFilter = (filter || "").trim().toLowerCase();
 
     // 1. Get OTT-specific trays from mobile/home
-    const trays = await getCachedHomeTrays(providerContext, prefix);
+    const trays = await getCachedHomeTrays(providerContext, prefix, signal);
 
     // Map common aliases to tray names
     const aliasMap: Record<string, string> = {
@@ -977,7 +995,7 @@ export const netMirrorGetPosts = async ({
     }
 
     if (matchedTray && matchedTray.items.length > 0) {
-      const cookies = await getNetMirrorCookie(providerContext, prefix);
+      const cookies = await getNetMirrorCookie(providerContext, prefix, true, signal);
 
       // Most trays include a usable image alt title. Avoid a request per card
       // on the catalog path; only fetch titles for cards without one.
@@ -992,6 +1010,7 @@ export const netMirrorGetPosts = async ({
               const postUrl = `${baseUrl}/mobile/${prefixPath}post.php?id=${it.id}&t=${t}`;
               const postRes = await axios.get(postUrl, {
                 headers: getNetMirrorMobileHeaders(baseUrl, cookies),
+                signal,
                 timeout: 6000,
               });
               const tData = postRes.data;
@@ -1075,10 +1094,12 @@ export const netMirrorGetPosts = async ({
 export const netMirrorGetMeta = async ({
   link,
   prefix: defaultPrefix,
+  signal,
   providerContext,
 }: {
   link: string;
   prefix: NetMirrorOtt;
+  signal?: AbortSignal;
   providerContext: ProviderContext;
 }): Promise<Info> => {
   const { axios } = providerContext;
@@ -1110,7 +1131,7 @@ export const netMirrorGetMeta = async ({
     id = link;
   }
 
-  const cookies = await getNetMirrorCookie(providerContext, prefix);
+  const cookies = await getNetMirrorCookie(providerContext, prefix, true, signal);
   const prefixPath = prefix ? `${prefix}/` : "";
   const t = Math.round(Date.now() / 1000);
 
@@ -1128,6 +1149,8 @@ export const netMirrorGetMeta = async ({
     const postUrl = `${baseUrl}/mobile/${prefixPath}post.php?id=${id}&t=${t}`;
     const res = await axios.get(postUrl, {
       headers: getNetMirrorMobileHeaders(baseUrl, cookies),
+      signal,
+      timeout: 15000,
     });
     const data = res.data;
 
@@ -1247,7 +1270,7 @@ export const netMirrorGetEpisodes = async ({
     }
   }
 
-  const cookies = await getNetMirrorCookie(providerContext, prefix);
+  const cookies = await getNetMirrorCookie(providerContext, prefix, true, signal);
   const prefixPath = prefix ? `${prefix}/` : "";
   const episodeList: EpisodeLink[] = [];
 
@@ -1513,7 +1536,7 @@ export const netMirrorGetStream = async ({
           } catch {}
         }
 
-        const newCookie = await unlockSharedSession(providerContext, baseUrl);
+        const newCookie = await unlockSharedSession(providerContext, baseUrl, signal);
 
         if (newCookie && !newCookie.includes("::99")) {
           if (providerContext.kvStore) {
